@@ -1,0 +1,60 @@
+{
+  "EMAIL_IN_USE": "Email já está em uso.",
+  "ROLE_ALREADY_EXISTS": "Função já existe.",
+  "PERMISSION_ALREADY_EXISTS": "Permissão já existe.",
+  "USER_ALREADY_HAS_ROLE": "Usuário já possui essa função.",
+  "USER_NOT_FOUND": "Usuário não encontrado.",
+  "INVALID_CREDENTIALS": "Email ou senha inválidos.",
+
+  "CAMPAIGN_ALREADY_EXISTS": "Campanha já existe.",
+  "CAMPAIGN_NOT_FOUND": "Campanha não encontrada.",
+
+  "STAGE_ALREADY_EXISTS": "Etapa já existe.",
+  "STAGE_NOT_FOUND": "Etapa não encontrada.",
+
+  "CPF_IN_USE": "CPF já está em uso.",
+
+  "CATEGORY_ALREADY_EXISTS": "Categoria já existe.",
+  "CATEGORY_NOT_FOUND": "Categoria não encontrada.",
+
+  "POST_NOT_FOUND": "Post não encontrado.",
+
+  "PARTICIPANT_NOT_FOUND": "Participante não encontrado.",
+
+  "JUDGE_NOT_FOUND": "Jurado não encontrado.",
+
+  "AVALIATION_NOT_FOUND": "Avaliação não encontrada.",
+
+  "PARTICIPANT_NOT_FOUND_FOR_STAGE": "Participante não encontrado para esta etapa: ",
+
+  "NO_WINNERS_SELECTED": "Nenhum vencedor selecionado.",
+
+  "WINNERS_SELECTED_SUCCESSFULLY": "Vencedores selecionados com sucesso.",
+
+  "NEW_STATUS_CURRENT_STATUS": "O novo status é o mesmo que o status atual.",
+
+  "INVALID_TOKEN": "Token inválido.",
+
+  "RESPONSIBLE_REQUIRED": "Responsável é obrigatório.",
+
+  "YOU_ARE_NOT_AUTHORIZED": "Você não está autorizado a realizar esta ação.",
+
+  "USER_NOT_AUTHENTICATED": "Usuário não está autenticado.",
+
+  "PARTICIPANT_FORBIDDEN": "Você não pode acessar este participante.",
+
+  "NOT_ALLOWED": "Não permitido.",
+
+  "USER_BANNED": "Usuário está banido.",
+
+  "CAMPAIGN_STAGE_NOT_ACTIVE": "Etapa da campanha não está ativa.",
+
+  "PRE_SELECTED_SUCCESSFULLY": "Pré-selecionados com sucesso.",
+
+  "NO_PRE_SELECTED": "Nenhum participante pré-selecionado.",
+
+  "AVALIATION_ALREADY_EXISTS": "Avaliação já existe.",
+
+  "POST_NOT_PENDING_REVIEW": "Post não está pendente de revisão."
+
+}

@@ -1,0 +1,43 @@
+version: '3.5'
+services:
+  panco-backend:
+    build:
+      context: .
+      dockerfile: ./docker/node/Dockerfile
+    stdin_open: true
+    tty: true
+    container_name: panco-backend-dev
+    environment:
+      - APP_PORT=${APP_PORT}
+      - POSTGRES_HOST=panco-backend-database
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - '${APP_PORT}:${APP_PORT}'
+    env_file:
+      - .env
+    volumes:
+      - ./tmp:/usr/src/app/tmp
+    networks:
+      - panco-backend
+    depends_on:
+      - panco-backend-database
+
+  panco-backend-nginx:
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    stdin_open: true
+    tty: true
+    container_name: panco-backend-nginx
+    restart: unless-stopped
+    ports:
+      - 8887:80
+    networks:
+      - panco-backend
+
+networks:
+  panco-backend:
+    external: true

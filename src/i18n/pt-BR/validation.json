@@ -1,0 +1,60 @@
+{
+  "NAME_REQUIRED": "Nome é obrigatório.",
+  "NAME_MIN_LENGTH": "O nome deve ter pelo menos 2 caracteres.",
+
+  "EMAIL_REQUIRED": "Email é obrigatório.",
+  "INVALID_EMAIL": "Formato de email inválido.",
+
+  "PASSWORD_REQUIRED": "Senha é obrigatória.",
+  "PASSWORD_MIN_LENGTH": "A senha deve ter pelo menos 8 caracteres.",
+
+  "ROLE_NAME_MIN_LENGTH": "O nome da função deve ter pelo menos 3 caracteres.",
+  "ROLE_NAME_REQUIRED": "O nome da função é obrigatório.",
+
+  "INVALID_USER_ID": "ID de usuário inválido.",
+  "USER_NOT_FOUND": "Usuário não encontrado.",
+
+  "PERMISSION_NAME_MIN_LENGTH": "O nome da permissão deve ter pelo menos 3 caracteres.",
+  "PERMISSION_NAME_REQUIRED": "O nome da permissão é obrigatório.",
+
+  "INVALID_ROLE_ID": "ID de função inválido.",
+  "ROLE_NOT_FOUND": "Função não encontrada.",
+  "INVALID_PERMISSION_ID": "ID de permissão inválido.",
+  "PERMISSION_NOT_FOUND": "Permissão não encontrada.",
+
+  "CAMPAIGN_NAME_MIN_LENGTH": "O nome da campanha deve ter pelo menos 3 caracteres.",
+  "CAMPAIGN_NAME_REQUIRED": "O nome da campanha é obrigatório.",
+  "CAMPAIGN_END_DATE_AFTER_START_DATE": "A data de término da campanha deve ser após a data de início.",
+
+  "STAGE_NAME_MIN_LENGTH": "O nome da etapa deve ter pelo menos 3 caracteres.",
+  "STAGE_END_DATE_AFTER_START_DATE": "A data de término da etapa deve ser após a data de início.",
+  "STAGE_NAME_REQUIRED": "O nome da etapa é obrigatório.",
+  "STAGE_CAMPAIGN_ID_REQUIRED": "A etapa deve estar associada a uma campanha.",
+
+  "CPF_LENGTH": "O CPF deve ter 11 dígitos.",
+  "CPF_INVALID": "Número de CPF inválido.",
+  "CPF_REQUIRED": "O CPF é obrigatório.",
+
+  "AT_LEAST_ONE_SOCIAL_MEDIA": "Pelo menos um link de rede social é obrigatório.",
+
+  "CATEGORY_NAME_MIN_LENGTH": "O nome da categoria deve ter pelo menos 3 caracteres.",
+  "CATEGORY_NAME_REQUIRED": "O nome da categoria é obrigatório.",
+
+  "POST_PARTICIPANT_ID_REQUIRED": "Post deve estar associado a um participante.",
+  "POST_STAGE_ID_REQUIRED": "Post deve estar associado a uma etapa.",
+  "POST_CATEGORY_ID_REQUIRED": "Post deve estar associado a uma categoria.",
+  "POST_LINK_INVALID_URL": "O link do post deve ser uma URL válida.",
+  "POST_STATUS_REQUIRED": "O status do post é obrigatório.",
+  "POST_SENT_AT_INVALID_DATE": "A data de envio do post deve ser uma data válida.",
+
+  "AVALIATION_POST_ID_INVALID": "Post ID inválido.",
+  "AVALIATION_JUDGE_ID_INVALID": "Judge ID inválido.",
+  "SCORE_MIN_VALUE": "A pontuação deve ser pelo menos 0.",
+  "AVALIATION_DATE_REQUIRED": "A data da avaliação é obrigatória.",
+  "TERMS_MUST_BE_ACCEPTED": "Você deve aceitar os termos e condições.",
+  "INVALID_ROLE": "Função inválida.",
+  "POST_STATUS_INVALID": "Status do post inválido. Aceito: 'PENDING_REVIEW', 'UNDER_REVIEW', 'REVIEWED', 'PRE_SELECTED', 'FINALIST', 'WINNER', 'DISQUALIFIED'.",
+  "TOKEN_REQUIRED": "Token é obrigatório.",
+
+  "PARTICIPANT_BIRTHDATE_INVALID": "A data de nascimento deve ser uma data válida."
+}

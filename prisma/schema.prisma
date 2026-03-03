@@ -1,0 +1,530 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String     @id @default(uuid())
+  name     String
+  cpf      String?
+  email    String     @unique
+  password String
+  status   UserStatus @default(PENDING)
+
+  // Campos adicionais alinhados ao ERD (mantidos opcionais para compatibilidade)
+  cpfHash              String?   @unique
+  phone                String?   @unique
+  lgpdAcceptedAt       DateTime?
+  lgpdVersion          String?
+  imageUsageAcceptedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  roles        UserRole[]
+  UserToken    UserToken[]
+  sessions     Session[]
+  qrHits       QrHit[]
+  packOpens    PackOpen[]
+  userStickers UserSticker[]
+  tradesCreated Trade[]
+  tradeItemsFrom TradeItem[]
+  tradeAccepts TradeAccept[]
+  invites      Invite[]
+  inviteAccepts InviteAccept[]
+  gameSessions GameSession[]
+  leaderboardEntries Leaderboard[]
+  userAchievements UserAchievement[]
+  eventLogs    EventLog[]
+
+  @@map("users")
+}
+
+enum UserStatus {
+  PENDING
+  INCOMPLETED
+  COMPLETED
+  BANNED
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  id     String @id @default(uuid())
+  userId String
+  roleId String
+
+  user User @relation(fields: [userId], references: [id])
+  role Role @relation(fields: [roleId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  id           String @id @default(uuid())
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserToken {
+  id         String    @id @default(uuid())
+  user       User      @relation(fields: [user_id], references: [id])
+  user_id    String
+  token      String
+  type       String
+  expires_at DateTime
+  used_at    DateTime?
+  created_at DateTime  @default(now())
+  updated_at DateTime  @default(now()) @updatedAt
+
+  @@map("user_tokens")
+}
+
+/// =========================
+/// SESSION (Magic Link + Refresh)
+/// =========================
+enum SessionKind {
+  MAGIC
+  REFRESH
+}
+
+enum SessionStatus {
+  PENDING
+  ACTIVE
+  USED
+  REVOKED
+  EXPIRED
+}
+
+model Session {
+  id                 String         @id @default(uuid())
+  userId             String?
+  kind               SessionKind
+  status             SessionStatus
+  email              String?
+  tokenHash          String?        @unique
+  refreshTokenHash   String?        @unique
+  deviceIdHash       String?
+  expiresAt          DateTime
+  usedAt             DateTime?
+  revokedAt          DateTime?
+  attempts           Int
+  lockedUntil        DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @default(now()) @updatedAt
+
+  user               User?          @relation(fields: [userId], references: [id])
+
+  @@map("sessions")
+}
+
+/// =========================
+/// CAMPAIGN / QR / PRODUCT
+/// =========================
+enum CampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  ENDED
+}
+
+model Campaign {
+  id        String          @id @default(uuid())
+  slug      String          @unique
+  startsAt  DateTime
+  endsAt    DateTime
+  status    CampaignStatus
+  config    Json
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @default(now()) @updatedAt
+
+  qrCodes   QrCode[]
+  qrHits    QrHit[]
+  stickers  Sticker[]
+  packRules PackRule[]
+  packOpens PackOpen[]
+  trades    Trade[]
+  invites   Invite[]
+  inviteAccepts InviteAccept[]
+  gameSessions GameSession[]
+  leaderboardEntries Leaderboard[]
+  achievements Achievement[]
+  eventLogs  EventLog[]
+
+  @@map("campaigns")
+}
+
+model Product {
+  id         String    @id @default(uuid())
+  name       String
+  flavorCode String
+  active     Boolean
+
+  qrCodes   QrCode[]
+  stickers  Sticker[]
+  packRules PackRule[]
+
+  @@map("products")
+}
+
+enum QrCodeStatus {
+  ACTIVE
+  DISABLED
+}
+
+model QrCode {
+  id          String       @id @default(uuid())
+  campaignId  String
+  productId   String
+  code        String       @unique
+  status      QrCodeStatus
+  createdAt   DateTime     @default(now())
+
+  campaign    Campaign     @relation(fields: [campaignId], references: [id])
+  product     Product      @relation(fields: [productId], references: [id])
+  hits        QrHit[]
+
+  @@unique([campaignId, productId])
+  @@map("qr_codes")
+}
+
+enum QrHitResult {
+  OK
+  BLOCKED
+  INVALID
+}
+
+model QrHit {
+  id                     String     @id @default(uuid())
+  qrCodeId               String
+  campaignId             String
+  userId                 String?
+  deviceFingerprintHash  String
+  ipHash                 String?
+  userAgent              String?
+  result                 QrHitResult
+  blockReason            String?
+  blockedUntil           DateTime?
+  createdAt              DateTime   @default(now())
+
+  qrCode                 QrCode     @relation(fields: [qrCodeId], references: [id])
+  campaign               Campaign   @relation(fields: [campaignId], references: [id])
+  user                   User?      @relation(fields: [userId], references: [id])
+  packOpen               PackOpen?
+
+  @@map("qr_hits")
+}
+
+/// =========================
+/// STICKERS / PACKS / ALBUM
+/// =========================
+model Sticker {
+  id            String      @id @default(uuid())
+  campaignId    String
+  productId     String
+  code          String
+  rarityWeight  Int
+  assetUrl      String
+  active        Boolean
+  createdAt     DateTime    @default(now())
+
+  campaign      Campaign    @relation(fields: [campaignId], references: [id])
+  product       Product     @relation(fields: [productId], references: [id])
+  packOpenItems PackOpenItem[]
+  userStickers  UserSticker[]
+  giveTradeItems TradeItem[]  @relation("GiveSticker")
+  wantTradeItems TradeItem[]  @relation("WantSticker")
+
+  @@unique([campaignId, code])
+  @@map("stickers")
+}
+
+model PackRule {
+  id                   String   @id @default(uuid())
+  campaignId           String
+  productId            String
+  stickersPerPack      Int
+  dailyLimitPerUser    Int?
+  dailyLimitPerDevice  Int?
+  weightOverrides      Json?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @default(now()) @updatedAt
+
+  campaign             Campaign @relation(fields: [campaignId], references: [id])
+  product              Product  @relation(fields: [productId], references: [id])
+
+  @@map("pack_rules")
+}
+
+model PackOpen {
+  id                    String   @id @default(uuid())
+  campaignId            String
+  userId                String
+  qrHitId               String   @unique
+  deviceFingerprintHash String
+  idempotencyKey        String   @unique
+  openedAt              DateTime
+
+  campaign              Campaign  @relation(fields: [campaignId], references: [id])
+  user                  User      @relation(fields: [userId], references: [id])
+  qrHit                 QrHit     @relation(fields: [qrHitId], references: [id])
+  items                 PackOpenItem[]
+
+  @@map("pack_opens")
+}
+
+model PackOpenItem {
+  id          String    @id @default(uuid())
+  packOpenId  String
+  stickerId   String
+  isNew       Boolean
+  createdAt   DateTime  @default(now())
+
+  packOpen    PackOpen  @relation(fields: [packOpenId], references: [id])
+  sticker     Sticker   @relation(fields: [stickerId], references: [id])
+
+  @@map("pack_open_items")
+}
+
+model UserSticker {
+  userId       String
+  stickerId    String
+  qty          Int
+  firstWonAt   DateTime
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id])
+  sticker      Sticker  @relation(fields: [stickerId], references: [id])
+
+  @@id([userId, stickerId])
+  @@map("user_stickers")
+}
+
+/// =========================
+/// TRADES
+/// =========================
+enum TradeStatus {
+  OPEN
+  ACCEPTED
+  CANCELLED
+  EXPIRED
+}
+
+model Trade {
+  id               String       @id @default(uuid())
+  campaignId       String
+  createdByUserId  String
+  status           TradeStatus
+  tradeCode        String       @unique
+  expiresAt        DateTime
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @default(now()) @updatedAt
+
+  campaign         Campaign     @relation(fields: [campaignId], references: [id])
+  createdByUser    User         @relation(fields: [createdByUserId], references: [id])
+  items            TradeItem[]
+  accepts          TradeAccept[]
+
+  @@map("trades")
+}
+
+model TradeItem {
+  id            String    @id @default(uuid())
+  tradeId       String
+  fromUserId    String
+  giveStickerId String
+  giveQty       Int
+  wantStickerId String
+  wantQty       Int
+  createdAt     DateTime  @default(now())
+
+  trade         Trade     @relation(fields: [tradeId], references: [id])
+  fromUser      User      @relation(fields: [fromUserId], references: [id])
+  giveSticker   Sticker   @relation("GiveSticker", fields: [giveStickerId], references: [id])
+  wantSticker   Sticker   @relation("WantSticker", fields: [wantStickerId], references: [id])
+
+  @@map("trade_items")
+}
+
+model TradeAccept {
+  id                String   @id @default(uuid())
+  tradeId           String
+  acceptedByUserId  String
+  acceptedAt        DateTime
+  snapshot          Json
+
+  trade             Trade    @relation(fields: [tradeId], references: [id])
+  acceptedByUser    User     @relation(fields: [acceptedByUserId], references: [id])
+
+  @@map("trade_accepts")
+}
+
+/// =========================
+/// INVITES
+/// =========================
+model Invite {
+  id             String    @id @default(uuid())
+  campaignId     String
+  inviterUserId  String
+  inviteCode     String    @unique
+  clicksCount    Int
+  acceptsCount   Int
+  createdAt      DateTime  @default(now())
+
+  campaign       Campaign  @relation(fields: [campaignId], references: [id])
+  inviterUser    User      @relation(fields: [inviterUserId], references: [id])
+  accepts        InviteAccept[]
+
+  @@map("invites")
+}
+
+model InviteAccept {
+  id             String    @id @default(uuid())
+  inviteId       String
+  campaignId     String
+  invitedUserId  String
+  acceptedAt     DateTime
+
+  invite         Invite    @relation(fields: [inviteId], references: [id])
+  campaign       Campaign  @relation(fields: [campaignId], references: [id])
+  invitedUser    User      @relation(fields: [invitedUserId], references: [id])
+
+  @@map("invite_accepts")
+}
+
+/// =========================
+/// GAME / LEADERBOARD
+/// =========================
+model GameSession {
+  id          String    @id @default(uuid())
+  campaignId  String
+  userId      String
+  startedAt   DateTime
+  endedAt     DateTime?
+  score       Int?
+  stats       Json?
+  integrityHash String?
+
+  campaign    Campaign  @relation(fields: [campaignId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@map("game_sessions")
+}
+
+model Leaderboard {
+  campaignId  String
+  userId      String
+  bestScore   Int
+  bestAt      DateTime
+
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@id([campaignId, userId])
+  @@map("leaderboard")
+}
+
+/// =========================
+/// ACHIEVEMENTS
+/// =========================
+model Achievement {
+  id          String    @id @default(uuid())
+  campaignId  String
+  code        String
+  title       String
+  rule        Json
+  active      Boolean
+
+  campaign    Campaign  @relation(fields: [campaignId], references: [id])
+  users       UserAchievement[]
+
+  @@unique([campaignId, code])
+  @@map("achievements")
+}
+
+model UserAchievement {
+  userId        String
+  achievementId String
+  unlockedAt    DateTime
+
+  user          User         @relation(fields: [userId], references: [id])
+  achievement   Achievement  @relation(fields: [achievementId], references: [id])
+
+  @@id([userId, achievementId])
+  @@map("user_achievements")
+}
+
+/// =========================
+/// EVENT LOG / METRICS
+/// =========================
+enum EventLogType {
+  QR_HIT
+  REGISTER
+  PACK_OPENED
+  GAME_ENDED
+  TRADE_ACCEPTED
+  INVITE_ACCEPTED
+}
+
+enum EventLogSource {
+  WEB
+  GAME
+  API
+}
+
+model EventLog {
+  id          String        @id @default(uuid())
+  campaignId  String
+  userId      String?
+  type        EventLogType
+  metadata    Json
+  source      EventLogSource
+  requestId   String?
+  createdAt   DateTime      @default(now())
+
+  campaign    Campaign      @relation(fields: [campaignId], references: [id])
+  user        User?         @relation(fields: [userId], references: [id])
+
+  @@map("event_logs")
+}

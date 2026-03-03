@@ -1,0 +1,63 @@
+{
+  "NAME_REQUIRED": "Name is required.",
+  "NAME_MIN_LENGTH": "Name must be at least 2 characters long.",
+
+  "EMAIL_REQUIRED": "Email is required.",
+  "INVALID_EMAIL": "Invalid email format.",
+
+  "PASSWORD_REQUIRED": "Password is required.",
+  "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters long.",
+
+  "ROLE_NAME_MIN_LENGTH": "Role name must be at least 3 characters long.",
+  "ROLE_NAME_REQUIRED": "Role name is required.",
+
+  "INVALID_USER_ID": "Invalid user ID.",
+  "USER_NOT_FOUND": "User not found.",
+
+  "PERMISSION_NAME_MIN_LENGTH": "Permission name must be at least 3 characters long.",
+  "PERMISSION_NAME_REQUIRED": "Permission name is required.",
+  "INVALID_ROLE_ID": "Invalid role ID.",
+  "ROLE_NOT_FOUND": "Role not found.",
+  "INVALID_PERMISSION_ID": "Invalid permission ID.",
+  "PERMISSION_NOT_FOUND": "Permission not found.",
+
+  "CAMPAIGN_NAME_MIN_LENGTH": "Campaign name must be at least 3 characters long.",
+  "CAMPAIGN_NAME_REQUIRED": "Campaign name is required.",
+  "CAMPAIGN_END_DATE_AFTER_START_DATE": "Campaign end date must be after start date.",
+
+  "STAGE_NAME_MIN_LENGTH": "Stage name must be at least 3 characters long.",
+  "STAGE_END_DATE_AFTER_START_DATE": "Stage end date must be after start date.",
+  "STAGE_NAME_REQUIRED": "Stage name is required.",
+  "STAGE_CAMPAIGN_ID_REQUIRED": "Stage must be associated with a campaign.",
+
+  "CPF_LENGTH": "CPF must be 11 digits long.",
+  "CPF_INVALID": "Invalid CPF number.",
+  "CPF_REQUIRED": "CPF is required.",
+
+  "AT_LEAST_ONE_SOCIAL_MEDIA": "At least one social media link is required.",
+
+  "CATEGORY_NAME_MIN_LENGTH": "Category name must be at least 3 characters long.",
+  "CATEGORY_NAME_REQUIRED": "Category name is required.",
+
+  "POST_PARTICIPANT_ID_REQUIRED": "Post must be associated with a participant.",
+  "POST_STAGE_ID_REQUIRED": "Post must be associated with a stage.",
+  "POST_CATEGORY_ID_REQUIRED": "Post must be associated with a category.",
+  "POST_LINK_INVALID_URL": "Post link must be a valid URL.",
+  "POST_STATUS_REQUIRED": "Post status is required.",
+  "POST_SENT_AT_INVALID_DATE": "Post sent date must be a valid date.",
+
+  "AVALIATION_POST_ID_INVALID": "Invalid post ID.",
+  "AVALIATION_JUDGE_ID_INVALID": "Invalid judge ID.",
+  "SCORE_MIN_VALUE": "Score must be at least 0.",
+  "AVALIATION_DATE_REQUIRED": "Avaliation date is required.",
+
+  "TERMS_MUST_BE_ACCEPTED": "You must accept the terms and conditions.",
+
+  "INVALID_ROLE": "Invalid role.",
+
+  "POST_STATUS_INVALID": "Invalid post status. Accept: 'PENDING_REVIEW', 'UNDER_REVIEW', 'REVIEWED', 'PRE_SELECTED', 'FINALIST', 'WINNER', 'DISQUALIFIED'.",
+
+  "TOKEN_REQUIRED": "Token is required.",
+
+  "PARTICIPANT_BIRTHDATE_INVALID": "Birthdate must be a valid date."
+}

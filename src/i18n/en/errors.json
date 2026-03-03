@@ -1,0 +1,59 @@
+{
+  "EMAIL_IN_USE": "Email is already in use.",
+  "ROLE_ALREADY_EXISTS": "Role already exists.",
+  "PERMISSION_ALREADY_EXISTS": "Permission already exists.",
+  "USER_ALREADY_HAS_ROLE": "User already has this role.",
+  "USER_NOT_FOUND": "User not found.",
+  "INVALID_CREDENTIALS": "Invalid email or password.",
+
+  "CAMPAIGN_ALREADY_EXISTS": "Campaign already exists.",
+  "CAMPAIGN_NOT_FOUND": "Campaign not found.",
+
+  "STAGE_ALREADY_EXISTS": "Stage already exists.",
+  "STAGE_NOT_FOUND": "Stage not found.",
+
+  "CPF_IN_USE": "CPF is already in use.",
+
+  "CATEGORY_ALREADY_EXISTS": "Category already exists.",
+  "CATEGORY_NOT_FOUND": "Category not found.",
+
+  "POST_NOT_FOUND": "Post not found.",
+
+  "PARTICIPANT_NOT_FOUND": "Participant not found.",
+
+  "JUDGE_NOT_FOUND": "Judge not found.",
+
+  "AVALIATION_NOT_FOUND": "Avaliation not found.",
+
+  "PARTICIPANT_NOT_FOUND_FOR_STAGE": "Participant not found for this stage: ",
+
+  "NO_WINNERS_SELECTED": "No winners selected.",
+
+  "WINNERS_SELECTED_SUCCESSFULLY": "Winners selected successfully.",
+
+  "NEW_STATUS_CURRENT_STATUS": "New status is the same as the current status.",
+
+  "INVALID_TOKEN": "Invalid token.",
+
+  "RESPONSIBLE_REQUIRED": "Responsible is required.",
+
+  "YOU_ARE_NOT_AUTHORIZED": "You are not authorized to perform this action.",
+
+  "USER_NOT_AUTHENTICATED": "User is not authenticated.",
+
+  "PARTICIPANT_FORBIDDEN": "You cannot access this participant.",
+
+  "NOT_ALLOWED": "Not allowed.",
+
+  "USER_BANNED": "User is banned.",
+
+  "CAMPAIGN_STAGE_NOT_ACTIVE": "Campaign stage is not active.",
+
+  "PRE_SELECTED_SUCCESSFULLY": "Pre-selecteds successfully.",
+
+  "NO_PRE_SELECTED": "No pre-selected participants.",
+
+  "AVALIATION_ALREADY_EXISTS": "Avaliation already exists.",
+
+  "POST_NOT_PENDING_REVIEW": "Post is not pending review."
+}
